@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS customers (
 
 CREATE IF NOT EXISTS invoices (
     invoice_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    invoice_number BIGINT NOT NULL,
     customer_id BIGINT NOT NULL,
     invoice_date DATE NOT NULL,
     total_amount NUMERIC(15, 2) NOT NULL,
@@ -46,5 +47,5 @@ CREATE TABLE IF NOT EXISTS users (
     user_id BIGINT ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(100) NOT NULL,
     user_password VARCHAR(100) NOT NULL,
-    user_permision INT NOT NULL
+    user_permision INT NOT NULL DEFAULT 0
 );
