@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS customers (
     customer_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL
-    phone VARCHAR(20),
+    phone VARCHAR(20) NOT NULL,
     customer_address TEXT,
     birith_date DATE
 );
