@@ -52,3 +52,11 @@ def createCustomer(
 
         print("[DataBase]: checks information added!")
         print("[DataBase]: Customer Create Successfully!")
+
+def createUser(username, user_password, user_permision):
+    with conn.cursor() as cursor:
+        if user_permision > 0:
+            cursor.execute("""
+                INSERT INTO users VALUES (%s, %s, %s)
+            """, (username, user_password, user_permision))
+            print(f"[DataBase]: User Created!\nName:{username}\nRank:{user_permision}")
