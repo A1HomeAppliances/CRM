@@ -3,4 +3,4 @@
 
  **db Created!** 
 
- adding more files...
+ **The project will be stopped after the database is completed until the server is delivered.**
