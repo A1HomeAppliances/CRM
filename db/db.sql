@@ -14,6 +14,7 @@ CREATE IF NOT EXISTS invoices (
     invoice_number BIGINT NOT NULL,
     customer_id BIGINT NOT NULL,
     invoice_date DATE NOT NULL,
+    invoice_amount
     total_amount NUMERIC(15, 2) NOT NULL,
     invoice_status TEXT,
 
