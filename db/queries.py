@@ -70,21 +70,18 @@ def createUser(username, user_password, user_permision):
     except psycopg.Error as error:
         print(f"INSERT ERROR: {error}")
 
-def updateCustomerINFO(
-        first_name, 
-        last_name, 
-        phone, 
-        custommer_address, 
-        birth_date, 
-        invoice_date, 
-        invoice_number,
-        total_amount,
-        invoice_status,
-        mount_payment,
-        payment_date,
-        payment_method,
-        check_number,
-        check_amount,
-        check_status 
-    ):
-    pass
+def updateCustomerINFO(customer_ID, first_name, last_name, phone, customer_addres, birth_date):
+
+    if not customer_ID: return False
+
+    with conn.cursor() as cursor:
+        cursor.execute("""
+            SELECT first_name, last_name, phone, customer_addres, birth_date FROM customers WHERE customer_id = %s
+        """, (customer_ID))
+        selected_user = cursor.fetchone()
+        if selected_user:
+            # print(f"{first_name}, {last_name}, {phone}, {customer_addres}, {birth_date}")
+            cursor.execute("""
+                UPDATE customers SET first_name = %s,  last_name = %s, phone = %s, customer_addres = %s, birth_date = %s WHERE customer_id = %s
+            """, (first_name, last_name, phone, customer_addres, birth_date, customer_ID))
+            
