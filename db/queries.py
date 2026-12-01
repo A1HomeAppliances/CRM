@@ -60,9 +60,31 @@ def createCustomer(
         print(f"ERROR: {err}")
 
 def createUser(username, user_password, user_permision):
-    with conn.cursor() as cursor:
-        if user_permision > 0:
-            cursor.execute("""
-                INSERT INTO users VALUES (%s, %s, %s)
-            """, (username, user_password, user_permision))
-            print(f"[DataBase]: User Created!\nName:{username}\nRank:{user_permision}")
+    try:
+        with conn.cursor() as cursor:
+            if user_permision > 0:
+                cursor.execute("""
+                    INSERT INTO users VALUES (%s, %s, %s)
+                """, (username, user_password, user_permision))
+                print(f"[DataBase]: User Created!\nName:{username}\nRank:{user_permision}")
+    except psycopg.Error as error:
+        print(f"INSERT ERROR: {error}")
+
+def updateCustomerINFO(
+        first_name, 
+        last_name, 
+        phone, 
+        custommer_address, 
+        birth_date, 
+        invoice_date, 
+        invoice_number,
+        total_amount,
+        invoice_status,
+        mount_payment,
+        payment_date,
+        payment_method,
+        check_number,
+        check_amount,
+        check_status 
+    ):
+    pass
