@@ -59,6 +59,9 @@ def createCustomer(
     except psycopg.Error as err:
         print(f"ERROR: {err}")
 
+
+
+
 def createUser(username, user_password, user_permision):
     try:
         with conn.cursor() as cursor:
@@ -69,6 +72,9 @@ def createUser(username, user_password, user_permision):
                 print(f"[DataBase]: User Created!\nName:{username}\nRank:{user_permision}")
     except psycopg.Error as error:
         print(f"INSERT ERROR: {error}")
+
+
+
 
 def updateCustomerINFO(customer_ID, first_name, last_name, phone, customer_addres, birth_date):
 
@@ -87,6 +93,9 @@ def updateCustomerINFO(customer_ID, first_name, last_name, phone, customer_addre
 
             conn.commit()
 
+
+
+
 def updateUserINFO(user_id, username, user_password, user_permision):
 
     if not user_id: return False
@@ -102,3 +111,23 @@ def updateUserINFO(user_id, username, user_password, user_permision):
                 UPDATE customers SET username = %s, user_password = %s, user_permision = %s WHERE user_id = %s
             """, (username, user_password, user_permision, user_id))
             conn.commit()
+
+
+
+
+def TotalInvoiceAmount(customer_id):
+    if not customer_id: return 0
+
+    with conn.cursor() as cursor:
+        cursor.execute("""
+            SELECT SUM(invoice_amount) FROM invoices WHERE customer_id = %s
+        """, (customer_id, ))
+
+        result = cursor.fetchone()
+
+        if result and result is not None:
+            cursor.execute("""
+                UPDATE invoices SET total_amount = %s WHERE customer_id = %s
+            """, (result[0], customer_id))
+        else:
+            return 0
