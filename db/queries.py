@@ -84,6 +84,7 @@ def updateCustomerINFO(customer_ID, first_name, last_name, phone, customer_addre
             cursor.execute("""
                 UPDATE customers SET first_name = %s,  last_name = %s, phone = %s, customer_addres = %s, birth_date = %s WHERE customer_id = %s
             """, (first_name, last_name, phone, customer_addres, birth_date, customer_ID))
+            conn.commit()
 
 def updateUserINFO(user_id, username, user_password, user_permision):
 
@@ -99,3 +100,4 @@ def updateUserINFO(user_id, username, user_password, user_permision):
             cursor.execute("""
                 UPDATE customers SET username = %s, user_password = %s, user_permision = %s WHERE user_id = %s
             """, (username, user_password, user_permision, user_id))
+            conn.commit()
