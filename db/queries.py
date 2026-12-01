@@ -78,12 +78,13 @@ def updateCustomerINFO(customer_ID, first_name, last_name, phone, customer_addre
         cursor.execute("""
             SELECT first_name, last_name, phone, customer_addres, birth_date FROM customers WHERE customer_id = %s
         """, (customer_ID))
-        selected_user = cursor.fetchone()
-        if selected_user:
+        selected_customer = cursor.fetchone()
+        if selected_customer:
             # print(f"{first_name}, {last_name}, {phone}, {customer_addres}, {birth_date}")
             cursor.execute("""
                 UPDATE customers SET first_name = %s,  last_name = %s, phone = %s, customer_addres = %s, birth_date = %s WHERE customer_id = %s
             """, (first_name, last_name, phone, customer_addres, birth_date, customer_ID))
+
             conn.commit()
 
 def updateUserINFO(user_id, username, user_password, user_permision):
