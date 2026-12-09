@@ -5,6 +5,7 @@ def record_action(user, action, target,  details):
         "user": user,
         "action": action,
         "target": target,
-        "details": details
+        "details": details,
+        "date": datetime.now(timezone.utc)
     }
     print(event)
