@@ -8,7 +8,7 @@ import sys
 import time
 from datetime import date
 
-import crm_db as db
+import queries as db # pyright: ignore[reportMissingImports]
 from audit_viewer import get_logs, get_record_history
 
 results = []
