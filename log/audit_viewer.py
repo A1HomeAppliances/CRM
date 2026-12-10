@@ -6,7 +6,7 @@ permission numbers (user_permision in the users table).
 from psycopg.rows import dict_row
 
 # If your DB module has another name/path, change only this line:
-from crm_db import conn
+from queries import conn # pyright: ignore[reportMissingImports]
 
 ADMIN_PERMISSION = 1   # users with permission >= this number may view logs
 MAX_LIMIT = 1000
