@@ -1,4 +1,4 @@
-import psycopg
+import psycopg # pyright: ignore[reportMissingImports]
 import logging
 
 conn = psycopg.connect(
@@ -12,12 +12,12 @@ conn = psycopg.connect(
 logging.INFO("[PostgreSQL]: Connected Successfully")
 
 def createCustomer(
-        first_name, 
-        last_name, 
-        phone, 
-        custommer_address, 
-        birth_date, 
-        invoice_date, 
+        first_name,
+        last_name,
+        phone,
+        custommer_address,
+        birth_date,
+        invoice_date,
         invoice_number,
         total_amount,
         invoice_status,
@@ -26,7 +26,7 @@ def createCustomer(
         payment_method,
         check_number,
         check_amount,
-        check_status 
+        check_status
     ):
     try:
         if total_amount > 0 and len(phone) > 10 and len(phone) < 12 and invoice_number > 0 and mount_payment > 0 and check_amount > 0 and check_number > 0:
@@ -132,3 +132,17 @@ def TotalInvoiceAmount(customer_id):
             """, (result[0], customer_id))
         else:
             return 0
+
+def selectUser(customer):
+    if not customer: return False
+
+    with conn.cursor() as cursor:
+        cursor.execute('''
+            SELECT customer_id, first_name, last_name FROM customers WHERE customer_id = %s
+        ''', (customer))
+
+        result = cursor.fetchone()
+        if result is None:
+            return 1
+        else:
+            return result
