@@ -22,7 +22,7 @@ def check(name, ok):
 def main():
     n = int(time.time())
     username = f"test_{n}"
-    password = "Test1234!"
+    password = "Change_me"
 
     uid = db.createUser(username, password, 1)
     check("create user", uid is not None)

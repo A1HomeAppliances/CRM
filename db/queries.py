@@ -19,7 +19,7 @@ DB_CONFIG = dict(
     port=int(os.environ.get("CRM_DB_PORT", "5432")),
     dbname=os.environ.get("CRM_DB_NAME", "a1crm"),
     user=os.environ.get("CRM_DB_USER", "a1"),
-    password=os.environ.get("CRM_DB_PASSWORD", "CHANGE_ME"),
+    password=os.environ.get("CRM_DB_PASSWORD", "Change_me"),
 )
 
 # autocommit=True: every write below runs inside its own explicit transaction
