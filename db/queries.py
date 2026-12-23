@@ -2,8 +2,8 @@ import logging
 import os
 from contextlib import contextmanager
 
-import bcrypt
-import psycopg
+import bcrypt # pyright: ignore[reportMissingImports]
+import psycopg # pyright: ignore[reportMissingImports]
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("crm")
