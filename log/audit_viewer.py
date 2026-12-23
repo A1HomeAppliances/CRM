@@ -3,7 +3,7 @@
 Use these only on an ADMIN screen. Adjust ADMIN_PERMISSION to your own
 permission numbers (user_permision in the users table).
 """
-from psycopg.rows import dict_row
+from psycopg.rows import dict_row # pyright: ignore[reportMissingImports]
 
 # If your DB module has another name/path, change only this line:
 from queries import conn # pyright: ignore[reportMissingImports]

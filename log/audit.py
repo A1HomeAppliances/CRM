@@ -1,6 +1,6 @@
 import logging
 from db import queries as Query
-from psycopg.types.json import Jsonb
+from psycopg.types.json import Jsonb # pyright: ignore[reportMissingImports]
 
 log = logging.getLogger("audit")
 
