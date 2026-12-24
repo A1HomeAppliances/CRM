@@ -1,4 +1,4 @@
-"""SMS sending for the CRM.   from api_handler import send_sms"""
-from .sms import send_sms
+"""All external APIs of the CRM.   from api_handler import call_api"""
+from .client import call_api
 
-__all__ = ["send_sms"]
+__all__ = ["call_api"]
