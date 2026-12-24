@@ -1,0 +1,22 @@
+{
+  "timeout": 15,
+  "apis": {
+    "sms": {
+      "test": true,
+      "base_url": "",
+      "api_key": "",
+      "vars": { "sender": "" },
+      "headers": { "Authorization": "Bearer {api_key}" },
+      "endpoints": {
+        "send": {
+          "method": "POST",
+          "path": "",
+          "format": "json",
+          "body": { "from": "{sender}", "to": "{phone}", "text": "{message}" },
+          "success": { "field": "", "equals": "" },
+          "result_field": ""
+        }
+      }
+    }
+  }
+}
